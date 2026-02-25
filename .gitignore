@@ -1,0 +1,16 @@
+# Runtime data (not versioned)
+logs/
+prometheus-data/
+grafana-data/
+*.log
+
+# Docker volumes
+volumes/
+
+# Sensitive files
+.env
+secrets/
+
+# OS files
+.DS_Store
+Thumbs.db
