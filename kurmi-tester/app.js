@@ -28,8 +28,11 @@ async function checkStatus() {
     const statusText = document.getElementById('statusText');
     
     try {
-        const response = await fetch('http://89.167.90.116:8001/status');
-        if (response.ok) {
+        const response = await fetch('/api/kurmi/version', {
+            method: 'HEAD',
+            headers: { 'apikey': document.getElementById('apiKey').value }
+        });
+        if (response.ok || response.status === 401) {
             statusDot.classList.add('online');
             statusDot.classList.remove('offline');
             statusText.textContent = 'Kong Online';

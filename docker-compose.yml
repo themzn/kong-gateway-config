@@ -80,6 +80,7 @@ services:
     container_name: kurmi-tester
     volumes:
       - ./kurmi-tester:/usr/share/nginx/html:ro
+      - ./kurmi-tester/nginx.conf:/etc/nginx/conf.d/kurmi.conf:ro
     ports:
       - "8080:80"
     networks:
