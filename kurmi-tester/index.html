@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurmi API Tester - Kong Gateway</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🐵</span>
+                <div>
+                    <h1>Kurmi API Tester</h1>
+                    <p class="subtitle">Powered by Kong Gateway</p>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Checking...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Test Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>🔍 Test Endpoint</h2>
+                    <span class="endpoint-badge">GET /kurmi/version</span>
+                </div>
+                
+                <div class="card-body">
+                    <form id="testForm">
+                        <div class="form-group">
+                            <label for="apiKey">API Key</label>
+                            <input 
+                                type="text" 
+                                id="apiKey" 
+                                placeholder="Enter your API key"
+                                value="kurmi-presales-2025"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endpoint">Endpoint URL</label>
+                            <input 
+                                type="text" 
+                                id="endpoint" 
+                                value="http://89.167.90.116:8000/kurmi/version"
+                                readonly
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="testBtn">
+                            <span class="btn-icon">🚀</span>
+                            Send Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Response Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📄 Response</h2>
+                    <div class="response-meta" id="responseMeta"></div>
+                </div>
+                
+                <div class="card-body">
+                    <div id="responseContainer" class="response-container">
+                        <div class="empty-state">
+                            <span class="empty-icon">📭</span>
+                            <p>No response yet. Send a request to see results.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Requests</div>
+                        <div class="stat-value" id="totalRequests">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Success Rate</div>
+                        <div class="stat-value" id="successRate">0%</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Avg Response Time</div>
+                        <div class="stat-value" id="avgTime">0ms</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Last Status</div>
+                        <div class="stat-value" id="lastStatus">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Request History -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📜 Request History</h2>
+                    <button class="btn btn-secondary btn-sm" id="clearHistory">Clear</button>
+                </div>
+                
+                <div class="card-body">
+                    <div id="historyContainer" class="history-container">
+                        <div class="empty-state">
+                            <span class="empty-icon">📝</span>
+                            <p>Request history will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Kong Gateway OSS • Kurmi SOAP Integration • <a href="https://github.com/themzn/kong-gateway-config" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

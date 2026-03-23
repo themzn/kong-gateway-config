@@ -10,6 +10,8 @@ This repository contains the complete configuration to deploy Kong Gateway OSS w
 - **Rate Limiting** (5 requests/minute)
 - **Monitoring** (Prometheus + Grafana)
 - **DB-less mode** (declarative config)
+- **Web UI** for testing Kurmi API
+- **Konga** for Kong administration
 
 ## 🚀 Quick Deploy
 

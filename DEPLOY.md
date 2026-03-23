@@ -50,10 +50,12 @@ curl http://localhost:3000/api/health
 
 **After deployment, access:**
 
-- Kong Proxy: http://YOUR_SERVER_IP:8000
-- Kong Admin: http://YOUR_SERVER_IP:8001
-- Prometheus: http://YOUR_SERVER_IP:9090
-- Grafana: http://YOUR_SERVER_IP:3000 (login: admin / noaiwithoutapi)
+- **Kurmi API Tester:** http://YOUR_SERVER_IP:8080 (Web UI to test Kurmi API)
+- **Konga:** http://YOUR_SERVER_IP:1337 (Kong administration UI)
+- **Kong Proxy:** http://YOUR_SERVER_IP:8000
+- **Kong Admin:** http://YOUR_SERVER_IP:8001
+- **Prometheus:** http://YOUR_SERVER_IP:9090
+- **Grafana:** http://YOUR_SERVER_IP:3000 (login: admin / noaiwithoutapi)
 
 ### Test Kurmi Integration
 
@@ -98,10 +100,12 @@ make clean      # Stop and remove everything
 
 ### What Gets Deployed
 
-**3 Docker Containers:**
+**5 Docker Containers:**
 1. **kong-gateway** - API Gateway (ports 8000, 8001)
 2. **prometheus** - Metrics storage (port 9090)
 3. **grafana** - Dashboards (port 3000)
+4. **konga** - Kong admin UI (port 1337)
+5. **kurmi-tester** - Kurmi API web tester (port 8080)
 
 **Features Enabled:**
 - ✅ API key authentication

@@ -61,6 +61,31 @@ services:
     depends_on:
       - prometheus
 
+  konga:
+    image: pantsel/konga:latest
+    container_name: konga
+    environment:
+      - NODE_ENV=production
+      - NO_AUTH=true
+    ports:
+      - "1337:1337"
+    networks:
+      - kong-net
+    restart: unless-stopped
+    depends_on:
+      - kong
+
+  kurmi-tester:
+    image: nginx:alpine
+    container_name: kurmi-tester
+    volumes:
+      - ./kurmi-tester:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    networks:
+      - kong-net
+    restart: unless-stopped
+
 networks:
   kong-net:
     driver: bridge
